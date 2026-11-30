@@ -1,0 +1,153 @@
+name: Solar microinverter
+products:
+  - id: 46nz70xbwxyfqaog
+    manufacturer: POWLSOJX
+    model: UDM1250
+entities:
+  - entity: switch
+    dps:
+      - id: 101
+        type: boolean
+        name: switch
+  - entity: switch
+    name: Battery
+    icon: "mdi:battery"
+    dps:
+      - id: 113
+        type: boolean
+        name: switch
+  - entity: select
+    name: Mode
+    icon: "mdi:solar-power"
+    dps:
+      - id: 107
+        type: string
+        name: option
+        mapping:
+          - dps_val: sl
+            value: PV zero export
+          - dps_val: so
+            value: PV grid tie
+          - dps_val: bl
+            value: Battery zero export
+          - dps_val: bo
+            value: Battery grid tie
+          - dps_val: t1
+            value: Storage zero export
+          - dps_val: to
+            value: Storage grid tie
+  - entity: number
+    name: Power limit
+    icon: "mdi:speedometer"
+    dps:
+      - id: 108
+        type: integer
+        name: value
+        unit: "%"
+        range:
+          min: 0
+          max: 100
+  - entity: sensor
+    class: power
+    dps:
+      - id: 10
+        type: integer
+        name: sensor
+        unit: W
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: sensor
+    class: energy
+    dps:
+      - id: 2
+        type: integer
+        name: sensor
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 100
+  - entity: sensor
+    name: DC current
+    class: current
+    dps:
+      - id: 102
+        type: integer
+        name: sensor
+        unit: A
+        class: measurement
+        mapping:
+          - scale: 100
+  - entity: sensor
+    name: DC voltage
+    class: voltage
+    dps:
+      - id: 103
+        type: integer
+        name: sensor
+        unit: V
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: sensor
+    name: AC voltage
+    class: voltage
+    dps:
+      - id: 104
+        type: integer
+        name: sensor
+        unit: V
+        class: measurement
+        mapping:
+          - scale: 10
+  - entity: sensor
+    name: AC current
+    class: current
+    dps:
+      - id: 105
+        type: integer
+        name: sensor
+        unit: A
+        class: measurement
+        mapping:
+          - scale: 100
+  - entity: sensor
+    name: Work status
+    category: diagnostic
+    dps:
+      - id: 116
+        type: integer
+        name: sensor
+  - entity: sensor
+    name: Battery low voltage
+    class: voltage
+    category: diagnostic
+    dps:
+      - id: 110
+        type: integer
+        name: sensor
+        unit: V
+        mapping:
+          - scale: 10
+  - entity: sensor
+    name: Battery high voltage
+    class: voltage
+    category: diagnostic
+    dps:
+      - id: 111
+        type: integer
+        name: sensor
+        unit: V
+        mapping:
+          - scale: 10
+  - entity: sensor
+    name: Battery nominal voltage
+    class: voltage
+    category: diagnostic
+    dps:
+      - id: 112
+        type: integer
+        name: sensor
+        unit: V
+        mapping:
+          - scale: 10
